@@ -1,7 +1,7 @@
 import { useState, useEffect, useContext } from "react";
 import { Menu, X, Terminal, Sun, Moon } from "lucide-react";
-import { motion as Motion, AnimatePresence } from "framer-motion";
-import { ThemeContext } from "../../App";
+import { motion as Motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
+import { ThemeContext } from "../../ThemeContext";
 import "./css/navbar.css";
 
 const NAV_LINKS = [
@@ -9,6 +9,7 @@ const NAV_LINKS = [
   { name: "Skills", href: "#skills" },
   { name: "Projects", href: "#projects" },
   { name: "Experience", href: "#experience" },
+  { name: "Education", href: "#education" },
   { name: "Contact", href: "#contact" },
 ];
 
@@ -16,6 +17,8 @@ export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("");
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 200, damping: 35 });
   const { theme, toggleTheme } = useContext(ThemeContext);
 
   useEffect(() => {
@@ -25,10 +28,10 @@ export function Navbar() {
         setActiveSection("");
       }
     };
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
 
     // Track active section via IntersectionObserver
-    const sections = ["about", "skills", "projects", "experience", "contact"];
+    const sections = NAV_LINKS.map((link) => link.href.slice(1));
     const observerOptions = {
       root: null,
       rootMargin: "-30% 0px -60% 0px",
@@ -56,16 +59,23 @@ export function Navbar() {
   }, []);
 
   const containerVariants = {
-    hidden: { opacity: 0 },
+    hidden: { opacity: 0, scale: 0.9, y: -12 },
     show: {
       opacity: 1,
+      scale: 1,
+      y: 0,
       transition: {
+        type: "spring",
+        stiffness: 380,
+        damping: 30,
         staggerChildren: 0.08,
         delayChildren: 0.1,
       },
     },
     exit: {
       opacity: 0,
+      scale: 0.95,
+      y: -8,
       transition: {
         staggerChildren: 0.05,
         staggerDirection: -1,
@@ -83,6 +93,7 @@ export function Navbar() {
     <header
       className={`header ${isScrolled ? "header-scrolled" : "header-top"}`}
     >
+      <Motion.div className="scroll-progress" style={{ scaleX: progress }} aria-hidden="true" />
       <div className="container">
         <div className="inner-row">
           
@@ -134,6 +145,7 @@ export function Navbar() {
             <Motion.button
               type="button"
               className="theme-toggle-btn"
+              aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
               onClick={toggleTheme}
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
@@ -143,8 +155,11 @@ export function Navbar() {
           </nav>
 
           {/* Mobile Menu Button */}
-          <div
+          <button
+            type="button"
             className="mobile-menu"
+            aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isMenuOpen}
             onClick={() => setIsMenuOpen(!isMenuOpen)}
           >
             <Motion.div
@@ -159,7 +174,7 @@ export function Navbar() {
                 <Menu className="menu-icon" />
               )}
             </Motion.div>
-          </div>
+          </button>
         </div>
 
         {/* Mobile Nav */}
@@ -198,9 +213,10 @@ export function Navbar() {
               <Motion.button
                 type="button"
                 className="mobile-theme-toggle-btn"
+                aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
                 variants={itemVariants}
-                onClick={() => {
-                  toggleTheme();
+                onClick={(event) => {
+                  toggleTheme(event);
                   setIsMenuOpen(false);
                 }}
                 whileHover={{ scale: 1.05 }}

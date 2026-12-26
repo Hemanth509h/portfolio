@@ -1,209 +1,131 @@
-/* SECTION */
-.experience-section {
-  background: var(--glass-bg);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--glass-shadow);
-  border-radius: 24px;
-  padding: 50px;
-  max-width: 1200px;
-  margin: 60px auto 0 auto;
-  color: var(--text);
-}
-
-/* HEADING */
-.experience-heading {
-  text-align: center;
-  font-size: 40px;
-  margin-bottom: 60px;
-}
-
-/* TIMELINE */
 .experience-content {
   position: relative;
-  max-width: 1000px;
-  margin: auto;
+  margin-top: 48px;
 }
 
-/* vertical line */
 .timeline-line {
   position: absolute;
-  left: 50%;
   top: 0;
+  left: 50%;
   width: 2px;
   height: 100%;
+  /* margin, not transform: framer-motion sets an inline transform */
+  margin-left: -1px;
   background: var(--border);
-  transform: translateX(-50%);
 }
 
-/* ITEM */
+.timeline-line-fill {
+  background: var(--primary);
+}
+
 .timeline-item {
   position: relative;
   display: flex;
   align-items: center;
-  margin-bottom: 60px;
 }
 
-/* reverse side */
+.timeline-item + .timeline-item {
+  margin-top: 40px;
+}
+
 .timeline-item.reverse {
   flex-direction: row-reverse;
 }
 
-/* ICON */
 .timeline-icon {
   position: absolute;
   left: 50%;
-  transform: translateX(-50%);
-  width: 40px;
-  height: 40px;
-  background: var(--surface-strong);
-  border: 2px solid var(--accent);
-  border-radius: 50%;
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 2;
-  box-shadow: 0 0 15px rgba(16, 164, 232, 0.35);
+  width: 40px;
+  height: 40px;
+  margin-left: -20px;
+  border: 4px solid var(--bg);
+  border-radius: 50%;
+  background: var(--button);
+  color: var(--on-button);
 }
 
 .timeline-icon .icon {
   width: 16px;
   height: 16px;
-  color: #10a4e8;
 }
 
-/* CONTENT */
 .timeline-content {
   width: 50%;
   padding: 0 40px;
 }
 
-.timeline-item.reverse .timeline-content {
-  text-align: right;
-}
-
-/* CARD */
 .card {
-  background: var(--glass-bg);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--glass-shadow);
-  padding: 25px;
-  border-radius: 20px;
-  transition: 0.3s;
+  padding: 26px;
 }
 
-.card:hover {
-  border-color: var(--primary);
-  box-shadow: 0 10px 30px rgba(0, 180, 216, 0.25);
-}
-
-/* HEADER */
 .card-header {
   display: flex;
-  justify-content: space-between;
   flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
   gap: 10px;
 }
 
-.card-header h4 {
+.card-header h3 {
   font-size: 20px;
+  letter-spacing: -0.015em;
 }
 
-/* PERIOD */
 .period {
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--fill);
   font-size: 12px;
-  padding: 5px 10px;
-  border-radius: 20px;
-  background: rgba(16, 164, 232, 0.1);
-  color: var(--accent);
-  border: 1px solid rgba(16, 164, 232, 0.3);
+  font-weight: 500;
 }
 
-/* COMPANY */
 .company {
-  margin: 10px 0 15px;
-  color: var(--muted);
-}
-
-/* LIST */
-.card ul {
-  padding-left: 0;
-}
-
-.card li {
-  list-style: none;
-  margin-bottom: 10px;
+  margin: 8px 0 14px;
   font-size: 14px;
-  color: var(--muted);
-  position: relative;
-  padding-left: 15px;
+  font-weight: 600;
 }
 
-.card li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 7px;
-  width: 6px;
-  height: 6px;
-  background: #10a4e8;
-  border-radius: 50%;
-}
-/* FIX TEXT ALIGNMENT */
-.timeline-content {
-  text-align: left;
-}
-
-.timeline-item.reverse .timeline-content {
-  text-align: right;
-}
-
-/* FIX CARD CONTENT ALWAYS LEFT INSIDE */
-.card {
-  text-align: left;
-}
-
-/* OPTIONAL: Better spacing for list */
 .card ul {
-  margin-top: 10px;
+  padding-left: 18px;
 }
 
 .card li {
-  line-height: 1.6;
-} 
+  margin-bottom: 8px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--muted);
+}
 
-/* RESPONSIVE */
 @media (max-width: 768px) {
-  .experience-section {
-    padding: 35px 24px;
-    margin: 20px 15px 0 15px;
-    border-radius: 20px;
+  .experience-content {
+    margin-top: 32px;
   }
 
-  .timeline-line {
+  .timeline-line,
+  .timeline-icon {
     left: 20px;
   }
 
-  .timeline-item {
+  .timeline-item,
+  .timeline-item.reverse {
     flex-direction: column;
     align-items: flex-start;
   }
 
-  .timeline-item.reverse {
-    flex-direction: column;
-  }
-
   .timeline-icon {
-    left: 20px;
-    transform: none;
+    top: 16px;
   }
 
   .timeline-content {
     width: 100%;
-    padding-left: 50px;
-    text-align: left !important;
+    padding: 0 0 0 52px;
+  }
+
+  .card {
+    padding: 20px;
   }
 }

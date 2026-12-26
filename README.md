@@ -1,16 +1,48 @@
-# React + Vite
+# Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Personal portfolio of Peddaboina Hemanth Kumar, built with React, Vite and Framer Motion.
 
-Currently, two official plugins are available:
+## Getting started
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+npm install
+npm run dev
+```
 
-## React Compiler
+| Script | What it does |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run build` | Build for production into `dist/` |
+| `npm start` | Serve the production build on port 4173 |
+| `npm run lint` | Run ESLint |
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Updating content
 
-## Expanding the ESLint configuration
+Everything lives in `src/components/section/`:
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- **Projects:** the `PROJECTS` array in `Projects.jsx`
+- **Skills:** `SKILL_CATEGORIES` in `skills.jsx`
+- **Experience:** `EXPERIENCES` in `Experience.jsx`
+- **Stats and bio:** `Aboutme.jsx`
+- **Education:** `EDUCATION` in `Education.jsx`
+- **Contact details and EmailJS IDs:** `contact.jsx`
+
+The downloadable CV is `public/Peddaboina_Hemanth_Kumar_CV.pdf`. Edit `cv/cv.html`, then rebuild it:
+
+```bash
+google-chrome --headless --no-pdf-header-footer --print-to-pdf=public/Peddaboina_Hemanth_Kumar_CV.pdf cv/cv.html
+```
+
+SEO tags and structured data are in `index.html`; `robots.txt`, `sitemap.xml` and the link preview image (`og-image.png`) are in `public/`. If the domain changes, update it in the first three.
+
+Theme colours are CSS variables in `src/index.css`.
+
+Resize images before adding them (about 1200px wide, WebP):
+
+```bash
+ffmpeg -i input.png -vf scale=1200:-2 -c:v libwebp -quality 80 output.webp
+```
+
+## Deployment
+
+`vercel.json` configures the Vercel build and sends all routes to `index.html`.

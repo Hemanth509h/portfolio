@@ -8,11 +8,13 @@ function NotFound() {
 
   return (
     <div className="not-found">
+      {/* React moves these into <head>. The server answers 200 for unknown pages. */}
+      <meta name="robots" content="noindex" />
       <Motion.div
         initial={{ opacity: 0, scale: 0.9, y: 30 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ duration: 0.8, ease: easeCurve }}
-        className="not-found-card"
+        className="not-found-card surface"
       >
         <Motion.h1
           initial={{ opacity: 0, y: -20 }}

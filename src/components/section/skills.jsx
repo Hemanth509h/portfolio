@@ -1,118 +1,130 @@
 import "./css/skills.css";
+import { Reveal } from "../Reveal";
+import { SectionTitle } from "../SectionTitle";
 import { motion as Motion } from "framer-motion";
+import { ChartColumn, Cloud, Code, Database, Sigma, Smartphone, Webhook, Workflow } from "lucide-react";
+import { FaAws } from "react-icons/fa6";
+import {
+  SiCloudflare,
+  SiCss,
+  SiDocker,
+  SiExpo,
+  SiExpress,
+  SiFastapi,
+  SiGit,
+  SiGithubactions,
+  SiHtml5,
+  SiJavascript,
+  SiJsonwebtokens,
+  SiLinux,
+  SiMongodb,
+  SiNextdotjs,
+  SiNodedotjs,
+  SiPython,
+  SiReact,
+  SiRedis,
+  SiSocketdotio,
+  SiSqlite,
+  SiSupabase,
+  SiTypescript,
+  SiVercel,
+} from "react-icons/si";
 
+// The first category gets the tall card on the left
 const SKILL_CATEGORIES = [
   {
     title: "Full Stack Development",
-    skills: ["HTML", "CSS", "JavaScript", "React", "Node.js", "Next.js", "MongoDB", "Supabase", "Python"],
+    icon: Code,
+    skills: [
+      { name: "JavaScript", icon: SiJavascript },
+      { name: "TypeScript", icon: SiTypescript },
+      { name: "Python", icon: SiPython },
+      { name: "React", icon: SiReact },
+      { name: "Next.js", icon: SiNextdotjs },
+      { name: "React Native", icon: Smartphone },
+      { name: "Expo", icon: SiExpo },
+      { name: "HTML", icon: SiHtml5 },
+      { name: "CSS", icon: SiCss },
+      { name: "Node.js", icon: SiNodedotjs },
+      { name: "Express.js", icon: SiExpress },
+      { name: "FastAPI", icon: SiFastapi },
+      { name: "REST APIs", icon: Webhook },
+      { name: "Socket.io", icon: SiSocketdotio },
+      { name: "JWT Auth", icon: SiJsonwebtokens },
+    ],
   },
   {
     title: "DevOps & Cloud",
-    skills: ["Docker", "AWS", "GitHub Actions", "CI/CD"],
+    icon: Cloud,
+    skills: [
+      { name: "Docker", icon: SiDocker },
+      { name: "AWS", icon: FaAws },
+      { name: "GitHub Actions", icon: SiGithubactions },
+      { name: "CI/CD", icon: Workflow },
+      { name: "Git", icon: SiGit },
+      { name: "Linux", icon: SiLinux },
+      { name: "Vercel", icon: SiVercel },
+      { name: "Cloudflare Workers", icon: SiCloudflare },
+    ],
   },
   {
-    title: "Data Analysis & ML",
-    skills: ["Python", "SQL", "Power BI", "Statistical Analysis"],
+    title: "Databases & Analytics",
+    icon: Database,
+    skills: [
+      { name: "MongoDB", icon: SiMongodb },
+      { name: "Redis", icon: SiRedis },
+      { name: "SQLite", icon: SiSqlite },
+      { name: "Supabase", icon: SiSupabase },
+      { name: "SQL", icon: Database },
+      { name: "Python", icon: SiPython },
+      { name: "Power BI", icon: ChartColumn },
+      { name: "Statistical Analysis", icon: Sigma },
+    ],
   },
 ];
 
-const cardVariants = {
-  hidden: { opacity: 0, y: 40 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.8,
-      ease: [0.16, 1, 0.3, 1],
-      staggerChildren: 0.05,
-      delayChildren: 0.1,
-    },
-  },
-};
-
-const chipVariants = {
-  hidden: { opacity: 0, scale: 0.9, y: 10 },
-  visible: {
-    opacity: 1,
-    scale: 1,
-    y: 0,
-    transition: {
-      type: "spring",
-      stiffness: 260,
-      damping: 22,
-    },
-  },
-};
+const TILE_FROM = { opacity: 0, scale: 0.4, rotate: -12, y: 20 };
+const TILE_SPRING = { type: "spring", stiffness: 260, damping: 18 };
 
 export function Skills() {
-  const easeCurve = [0.16, 1, 0.3, 1];
-
   return (
-    <section className="skillssection" id="skills">
-      <div className="skills-info">
-        <Motion.h1
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: easeCurve }}
-          className="Technical-Arsenal"
-          viewport={{
-            once: true,
-            amount: 0.2
-          }}
-        >
-          Technical Arsenal
-        </Motion.h1>
-        <Motion.p
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.1, ease: easeCurve }}
-          viewport={{
-            once: true,
-            amount: 0.2
-          }}
-          className="skills-description"
-        >
+    <section className="section" id="skills">
+      <div className="skills-header">
+        <SectionTitle>Technical Arsenal</SectionTitle>
+        <Reveal as="p" className="section-subtitle" delay={0.15}>
           The tools and technologies I use to bring ideas to life.
-        </Motion.p>
+        </Reveal>
       </div>
       <div className="skills-wrapper">
 
         <div className="skills-grid">
           {SKILL_CATEGORIES.map((category, idx) => (
-            <Motion.div
+            <Reveal
               key={idx}
-              variants={cardVariants}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{
-                once: true,
-                amount: 0.2
-              }}
-              className="skillscard"
+              from={{ opacity: 0, y: 60 }}
+              amount={0.1}
+              whileHover={{ y: -6, transition: { type: "spring", stiffness: 320, damping: 24 } }}
+              className="skillscard surface"
             >
-              <h3>
-                <hr />
+              <Reveal as="h3" from={{ opacity: 0, x: -30 }} delay={0.15}>
+                <category.icon className="skillscard-icon" aria-hidden="true" />
                 {category.title}
-                <hr />
-              </h3>
+              </Reveal>
               <div className="skillslist">
-                {category.skills.map((skill, sIdx) => (
-                  <Motion.div
-                    key={sIdx}
-                    variants={chipVariants}
-                    whileHover={{
-                      y: -4,
-                      scale: 1.04,
-                      boxShadow: "0 5px 15px rgba(13, 162, 231, 0.25)",
-                      borderColor: "rgba(13, 162, 231, 0.4)",
-                    }}
+                {category.skills.map((skill, i) => (
+                  <Reveal
+                    key={skill.name}
+                    from={TILE_FROM}
+                    delay={0.1 + (i % 4) * 0.07}
+                    transition={TILE_SPRING}
                     className="skillitem"
                   >
-                    {skill}
-                  </Motion.div>
+                    <skill.icon className="skillitem-icon" aria-hidden="true" />
+                    <span>{skill.name}</span>
+                  </Reveal>
                 ))}
               </div>
-            </Motion.div>
+            </Reveal>
           ))}
         </div>
       </div>

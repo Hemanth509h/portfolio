@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://phemanthkumar.vercel.app/sitemap.xml

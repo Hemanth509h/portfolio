@@ -1,31 +1,31 @@
 .header {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
+  inset: 0 0 auto;
   z-index: 50;
-  transition: all 0.3s ease;
+  padding: 10px 0;
   border-bottom: 1px solid transparent;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
 .header-scrolled {
-  background: var(--glass-bg);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  padding: 12px 0;
-  border-bottom: 1px solid var(--glass-border);
-  box-shadow: var(--glass-shadow);
+  background: var(--bar);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  border-bottom-color: var(--border);
 }
 
-.header-top {
-  background: transparent;
-  padding: 20px 0;
+.scroll-progress {
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: var(--primary);
+  transform-origin: left;
 }
 
 .container {
-  max-width: 1280px;
+  max-width: 1128px;
   margin: 0 auto;
-  padding: 0 16px;
+  padding: 0 24px;
 }
 
 .inner-row {
@@ -37,99 +37,71 @@
 .logo-link {
   display: flex;
   align-items: center;
-  gap: 8px;
-  text-decoration: none;
+  gap: 10px;
 }
 
 .logo-icon {
-  padding: 8px;
-  background: rgba(99, 102, 241, 0.1);
-  border-radius: 8px;
-  transition: all 0.3s ease;
+  display: flex;
+  padding: 7px;
+  border-radius: 9px;
+  background: var(--button);
+  color: var(--on-button);
 }
 
-.logo-icon:hover {
-  background: rgba(99, 102, 241, 0.2);
-}
-
-.logo-link:hover .logo-text {
-  color: var(--text);
-}
-
-.logo-link:hover .logo-accent {
-  color: var(--primary);
-}
-
-.logo-link:hover .logo-icon {
-  background: rgba(99, 102, 241, 0.2);
-  box-shadow: 0 0 10px rgba(99, 102, 241, 0.5);
+.logo-svg {
+  width: 18px;
+  height: 18px;
 }
 
 .logo-text {
-  font-weight: bold;
-  font-size: 20px;
-  letter-spacing: -0.5px;
-  color: var(--muted);
-  transition: color 0.3s ease;
+  font-size: 18px;
+  font-weight: 600;
 }
 
 .logo-accent {
-  color: var(--primary);
-  transition: color 0.3s ease;
+  color: var(--muted);
 }
 
 .nav {
   display: flex;
   align-items: center;
-  gap: 32px;
+  gap: clamp(14px, 2.2vw, 28px);
 }
 
 .nav-link {
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--muted);
-  text-decoration: none;
-  transition: color 0.3s ease, transform 0.3s ease;
   position: relative;
   padding: 4px 0;
+  font-size: 14px;
+  color: var(--muted);
+  transition: color 0.2s ease;
 }
 
-.nav-link:hover {
-  color: var(--primary);
-  transform: translateY(-1px);
-}
-
+.nav-link:hover,
 .nav-link.active-tab {
-  color: var(--primary);
+  color: var(--text);
 }
 
 .active-underline {
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -4px;
+  inset: auto 0 -4px;
   height: 2px;
-  background: linear-gradient(90deg, #10a4e8, #50e6fc);
   border-radius: 2px;
+  background: var(--primary);
 }
 
-.hire-btn {
-  padding: 8px 16px;
+.hire-btn,
+.mobile-hire-btn {
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: var(--button);
+  color: var(--on-button);
   font-size: 14px;
   font-weight: 500;
-  border-radius: 9999px;
-  background: rgba(99, 102, 241, 0.1);
-  color: var(--primary);
-  border: 1px solid rgba(99, 102, 241, 0.2);
-  text-decoration: none;
-  transition: all 0.3s ease;
-  cursor: pointer;
 }
 
-.hire-btn:hover {
-  background: var(--primary);
-  color: var(--bg);
-  box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+.hire-btn:hover,
+.mobile-hire-btn:hover {
+  background: var(--button-hover);
 }
 
 .theme-toggle-btn,
@@ -137,19 +109,13 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 9999px;
-  border: 1px solid var(--glass-border);
-  background: var(--glass-bg);
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  background: var(--fill);
   color: var(--text);
   cursor: pointer;
-  transition: all 0.3s ease;
-}
-
-.theme-toggle-btn:hover,
-.mobile-theme-toggle-btn:hover {
-  background: var(--surface);
 }
 
 .theme-icon {
@@ -157,89 +123,67 @@
   height: 18px;
 }
 
-.menu-btn {
+.mobile-menu {
+  display: none;
   padding: 8px;
-  background: none;
   border: none;
+  background: none;
   cursor: pointer;
-  color: var(--muted);
 }
 
-html {
-  scroll-behavior: smooth;
+.mobile-menu > div {
+  display: flex;
 }
-
 
 .menu-icon {
   width: 24px;
   height: 24px;
-  color: var(--muted);
-  transition: all 0.3s ease;
-}
-.mobile-menu{
-  display: none;
 }
 
-@media (max-width: 768px) {
-  .nav{
-    display: none;
-  }
-  .mobile-menu {
-    display: block;
-  }
-}.mobile-nav {
+.mobile-nav {
+  transform-origin: top right;
   position: absolute;
-  top: 100%;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 80%;
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  box-shadow: var(--glass-shadow);
+  inset: calc(100% + 8px) 16px auto;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 20px 0;
-  gap: 16px;
-  animation: slideDown 0.3s ease;
-  border-radius: 30px;
+  gap: 8px;
+  padding: 12px 16px 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
 }
 
 .mobile-nav-link {
-  color: #9ca3af;
-  text-decoration: none;
-  font-size: 16px;
-  transition: all 0.3s ease;
   width: 100%;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 17px;
   text-align: center;
-  padding: 8px 0;
 }
 
-.mobile-nav-link:hover,
 .mobile-nav-link.mobile-active {
+  font-weight: 600;
   color: var(--primary);
-  background: rgba(56, 189, 248, 0.08);
 }
 
 .mobile-hire-btn {
-  padding: 8px 24px;
-  border-radius: 9999px;
-  background: linear-gradient(90deg, #10a4e8, #50e6fc);
-  color: var(--bg);
-  font-weight: 600;
-  text-decoration: none;
+  margin-top: 8px;
+  padding: 11px 28px;
+  font-size: 16px;
 }
 
-/* ✅ FIXED animation */
-@keyframes slideDown {
-  from {
-    opacity: 0;
-    transform: translate(-50%, -10px); 
+@media (max-width: 768px) {
+  .container {
+    padding: 0 16px;
   }
-  to {
-    opacity: 1;
-    transform: translate(-50%, 0); 
+
+  .nav {
+    display: none;
+  }
+
+  .mobile-menu {
+    display: block;
   }
 }

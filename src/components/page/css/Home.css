@@ -1,17 +1,18 @@
 .scroll-to-top {
   position: fixed;
-  bottom: 30px;
-  right: 30px;
-  width: 45px;
-  height: 45px;
-  border-radius: 50%;
-  background-color: var(--primary);
-  color: var(--bg);
-  border: none;
-  cursor: pointer;
+  right: 24px;
+  bottom: 24px;
+  z-index: 40;
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 9999;
-  box-shadow: var(--shadow);
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--bar);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  color: var(--text);
+  cursor: pointer;
 }

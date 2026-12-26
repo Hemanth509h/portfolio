@@ -1,68 +1,48 @@
-import { useState, useEffect } from "react";
-import { motion as Motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, ChevronDown } from "lucide-react";
+import { useState, useEffect, useRef } from "react";
+import { motion as Motion, AnimatePresence, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { ArrowRight, ChevronDown, Download } from "lucide-react";
 import "./css/hero.css";
 
-const ROLES = ["DevOps","Full Stack Developer", "Basic Data Analyst"];
+const ROLES = ["Full Stack Developer", "DevOps", "Basic Data Analyst"];
 
-const PARTICLES_CONFIG = Array.from({ length: 15 }).map((_, i) => ({
-  x: `${(i * 7 + 13) % 100}%`,
-  scale: 0.5 + ((i * 3 + 7) % 10) * 0.05,
-  opacityMax: 0.1 + ((i * 2 + 5) % 10) * 0.04,
-  duration: 15 + ((i * 4 + 11) % 15),
-  delay: ((i * 3 + 4) % 10),
-  size: 4 + ((i * 2 + 3) % 8),
-}));
+const NAME = "P Hemanth Kumar";
+
+const nameVariants = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.045, delayChildren: 0.45 } },
+};
+
+const letterVariants = {
+  hidden: { opacity: 0, y: "0.6em", rotate: 12 },
+  show: { opacity: 1, y: 0, rotate: 0, transition: { type: "spring", stiffness: 240, damping: 16 } },
+};
 
 export function HeroSection() {
   const [roleIdx, setRoleIdx] = useState(0);
+  const reduceMotion = useReducedMotion();
+
+  // The hero sinks back and fades as the page scrolls past it
+  const sectionRef = useRef(null);
+  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end start"] });
+  const y = useTransform(scrollYProgress, [0, 1], [0, 160]);
+  const scale = useTransform(scrollYProgress, [0, 1], [1, 0.88]);
+  // A function, not ranges: the range form is handed to a native scroll timeline
+  // that ignores the section target and barely fades.
+  const opacity = useTransform(scrollYProgress, (v) => Math.max(0, 1 - v / 0.75));
 
   useEffect(() => {
+    if (reduceMotion) return;
     const interval = setInterval(() => {
       setRoleIdx((prev) => (prev + 1) % ROLES.length);
     }, 3000);
     return () => clearInterval(interval);
-  }, []);
+  }, [reduceMotion]);
 
   const easeCurve = [0.16, 1, 0.3, 1]; // Smooth premium deceleration curve
 
   return (
-    <section className="hero-section">
-
-      {/* Floating Background Particles */}
-      <div className="hero-particles" style={{ position: "absolute", inset: 0, zIndex: 1, pointerEvents: "none" }}>
-        {PARTICLES_CONFIG.map((p, i) => (
-          <Motion.div
-            key={i}
-            initial={{
-              x: p.x,
-              y: "110%",
-              scale: p.scale,
-              opacity: 0
-            }}
-            animate={{
-              y: "-10%",
-              opacity: [0, p.opacityMax, 0],
-            }}
-            transition={{
-              duration: p.duration,
-              repeat: Infinity,
-              ease: "linear",
-              delay: p.delay,
-            }}
-            style={{
-              position: "absolute",
-              width: `${p.size}px`,
-              height: `${p.size}px`,
-              borderRadius: "50%",
-              background: "radial-gradient(circle, rgba(80,230,252,0.6) 0%, rgba(16,164,232,0) 70%)",
-              filter: "blur(0.5px)",
-            }}
-          />
-        ))}
-      </div>
-
-      <div className="hero-content">
+    <section className="hero-section" ref={sectionRef}>
+      <Motion.div className="hero-content" style={reduceMotion ? undefined : { y, scale, opacity }}>
         <Motion.div
           initial={{ opacity: 0, scale: 0.85 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -80,9 +60,23 @@ export function HeroSection() {
           className="hero-heading"
         >
           Hi, <br />
-          I'm <span className="name-highlight">P Hemanth Kumar</span>
+          I'm <span className="sr-only">{NAME}</span>
+          <Motion.span variants={nameVariants} initial="hidden" animate="show" aria-hidden="true">
+            {NAME.split(" ").map((word, w) => (
+              <span key={w}>
+                {w > 0 && " "}
+                <span className="hero-word">
+                  {word.split("").map((letter, i) => (
+                    <Motion.span key={i} className="hero-letter" variants={letterVariants}>
+                      {letter}
+                    </Motion.span>
+                  ))}
+                </span>
+              </span>
+            ))}
+          </Motion.span>
           <br />
-          <div className="role-slider-container">
+          <span className="role-slider-container">
             <AnimatePresence mode="wait">
               <Motion.span
                 key={roleIdx}
@@ -95,7 +89,7 @@ export function HeroSection() {
                 {ROLES[roleIdx]}
               </Motion.span>
             </AnimatePresence>
-          </div>
+          </span>
         </Motion.h1>
 
         <Motion.p
@@ -104,8 +98,8 @@ export function HeroSection() {
           transition={{ duration: 1, delay: 0.4, ease: easeCurve }}
           className="hero-description"
         >
-          I build scalable web applications and uncover actionable insights from
-          complex datasets. Bridging the gap between engineering and analytics.
+          I build and deploy web and mobile apps with React, Next.js, React
+          Native, Node.js and MongoDB, from the first screen to production.
         </Motion.p>
 
         <Motion.div
@@ -132,9 +126,19 @@ export function HeroSection() {
             >
               Contact Me
             </Motion.a>
+            <Motion.a
+              className="btn btn-outline"
+              href="/Peddaboina_Hemanth_Kumar_CV.pdf"
+              download
+              whileHover={{ scale: 1.03, y: -2 }}
+              whileTap={{ scale: 0.98 }}
+            >
+              Download CV
+              <Download className="buttonarrowright" />
+            </Motion.a>
           </div>
         </Motion.div>
-      </div>
+      </Motion.div>
 
       <Motion.div
         initial={{ opacity: 0 }}

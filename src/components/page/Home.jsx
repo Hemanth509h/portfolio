@@ -1,18 +1,23 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Navbar } from '../section/navbar';
 import { HeroSection } from '../section/Hero';
 import { Aboutme } from '../section/Aboutme';
 import { Skills } from '../section/skills';
 import { Projects } from '../section/Projects';
 import { Experience } from '../section/Experience';
+import { Education } from '../section/Education';
 import { ContactSection } from '../section/contact';
+import { ScrollStage } from '../ScrollStage';
+import { ScrollMarquee } from '../ScrollMarquee';
 import { Footer } from '../section/Footer';
 import { motion as Motion, AnimatePresence } from 'framer-motion';
 import { ArrowUp } from 'lucide-react';
+import { useCardSpotlight } from '../../useCardSpotlight';
 import './css/Home.css';
 
 function Home() {
   const [showScrollTop, setShowScrollTop] = useState(false);
+  useCardSpotlight();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -29,26 +34,29 @@ function Home() {
   const scrollToTop = () => {
     window.scrollTo({
       top: 0,
-      behavior: "smooth",
     });
   };
 
   return (
     <div className="home">
       <Navbar />
-      <div>
+      <main>
         <HeroSection />
-        <Aboutme />
-        <Skills />
-        <Projects />
-        <Experience />
+        <ScrollMarquee />
+        <ScrollStage><Aboutme /></ScrollStage>
+        <ScrollStage><Skills /></ScrollStage>
+        <ScrollStage><Projects /></ScrollStage>
+        <ScrollStage><Experience /></ScrollStage>
+        <ScrollStage><Education /></ScrollStage>
         <ContactSection />
-        <Footer />
-      </div>
+      </main>
+      <Footer />
 
       <AnimatePresence>
         {showScrollTop && (
           <Motion.button
+            type="button"
+            aria-label="Scroll to top"
             onClick={scrollToTop}
             initial={{ opacity: 0, scale: 0.5, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}

@@ -1,7 +1,10 @@
 import { useRef, useEffect, useState } from "react";
 import "./css/Aboutme.css";
-import image from "../../assets/image.png";
-import { motion as Motion, useInView } from "framer-motion";
+import image from "../../assets/portrait.webp";
+import { Reveal } from "../Reveal";
+import { useReveal } from "../../useReveal";
+import { SectionTitle } from "../SectionTitle";
+import { motion as Motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { Code2, Database, Layout, Terminal } from "lucide-react";
 
 const stats = [
@@ -12,12 +15,12 @@ const stats = [
   },
   {
     label: "Projects Completed",
-    value: "6+",
+    value: "10+",
     icon: Layout,
   },
   {
     label: "Technologies",
-    value: "12+",
+    value: "25+",
     icon: Code2,
   }
 ];
@@ -25,7 +28,7 @@ const stats = [
 function AnimatedCounter({ value }) {
   const [count, setCount] = useState(0);
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-50px" });
+  const isInView = useReveal(ref, 0.5) !== "hidden";
 
   const numericVal = parseInt(value, 10) || 0;
   const suffix = value.replace(numericVal.toString(), "");
@@ -51,7 +54,10 @@ function AnimatedCounter({ value }) {
         }
       }, stepTime);
 
-      return () => clearInterval(timer);
+      return () => {
+        clearInterval(timer);
+        setCount(0);
+      };
     }
   }, [isInView, numericVal]);
 
@@ -60,85 +66,58 @@ function AnimatedCounter({ value }) {
 
 export function Aboutme() {
   const easeCurve = [0.16, 1, 0.3, 1];
+  const reduceMotion = useReducedMotion();
+
+  // The photo is taller than its frame and drifts inside it while scrolling
+  const photoRef = useRef(null);
+  const { scrollYProgress } = useScroll({ target: photoRef, offset: ["start end", "end start"] });
+  const photoY = useTransform(scrollYProgress, [0, 1], ["-12%", "0%"]);
 
   return (
-    <section className="aboutmesection" id="about">
-      <div className="aboutmecontent">
-        <Motion.h2
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, delay: 0.1, ease: easeCurve }}
-          className="about-heading"
-        >
-          <span>
-            About Me
-          </span>
-        </Motion.h2>
+    <section className="section" id="about">
+      <div>
+        <SectionTitle>About Me</SectionTitle>
 
-        <Motion.p
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, delay: 0.2, ease: easeCurve }}
-          className="about-description"
-        >
-          DevOps-driven engineer focused on automating infrastructure, improving reliability, and enabling fast, repeatable delivery.
-        </Motion.p>
+        <Reveal as="p" className="section-subtitle" delay={0.15}>
+          Full stack developer building web and mobile products across health tech, fintech, security and developer tools.
+        </Reveal>
       </div>
 
-      <div className="aboutmecontainer">
-        <Motion.img
-          src={image}
-          alt="About Me"
-          initial={{ opacity: 0, x: -60 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.8, delay: 0.3, ease: easeCurve }}
-          className="about-img"
-        />
+      <div className="aboutmecontainer surface">
+        <Reveal ref={photoRef} className="about-img" variants={{ hidden: {}, show: {}, instant: {} }}>
+          <Motion.img
+            src={image}
+            alt="Peddaboina Hemanth Kumar"
+            width={800}
+            height={1422}
+            loading="lazy"
+            decoding="async"
+            style={reduceMotion ? undefined : { y: photoY }}
+            variants={{
+              hidden: { opacity: 0, scale: 1.35 },
+              show: { opacity: 1, scale: 1, transition: { duration: 1.3, ease: easeCurve } },
+              instant: { opacity: 1, scale: 1, transition: { duration: 0 } },
+            }}
+          />
+        </Reveal>
 
-        <Motion.div
-          initial={{ opacity: 0, x: 60 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.8, delay: 0.3, ease: easeCurve }}
-          className="about-description2"
-        >
-          <h4>Bridging infrastructure and application delivery.</h4>
-          <p>
-            I'm Peddaboina Hemanth Kumar, a DevOps engineer with a strong secondary focus in Full Stack development. I specialize in building reliable automation, scalable infrastructure, and efficient deployment pipelines.
-          </p>
-          <p>
-            From provisioning cloud environments and orchestrating containers to developing responsive web applications, I bring a practical, end-to-end approach to software delivery.
-          </p>
+        <div className="about-description2">
+          <Reveal as="h3" from={{ opacity: 0, x: 50 }}>From idea to deployed product.</Reveal>
+          <Reveal as="p" from={{ opacity: 0, x: 50 }} delay={0.1}>
+            I'm Peddaboina Hemanth Kumar, a full stack developer pursuing a B.Tech in Computer Science (Data Science). I build and deploy web and mobile applications with React, Next.js, React Native, Node.js, Express and MongoDB.
+          </Reveal>
+          <Reveal as="p" from={{ opacity: 0, x: 50 }} delay={0.1}>
+            I work on REST API design, JWT authentication and offline-first data sync, and I use Docker, GitHub Actions and AWS to get projects into production.
+          </Reveal>
           <div className="stats">
             {stats.map((stat, i) => {
               const Icon = stat.icon;
               return (
-                <Motion.div
+                <Reveal
                   key={i}
-                  initial={{
-                    opacity: 0,
-                    y: 30,
-                  }}
-                  whileInView={{
-                    opacity: 1,
-                    y: 0,
-                  }}
-                  viewport={{
-                    once: true,
-                  }}
-                  transition={{
-                    duration: 0.6,
-                    delay: 0.1 + i * 0.1,
-                    ease: easeCurve
-                  }}
-                  whileHover={{
-                    y: -5,
-                    boxShadow: "0 10px 20px rgba(13, 162, 231, 0.15)",
-                    borderColor: "rgba(13, 162, 231, 0.4)",
-                  }}
+                  from={{ opacity: 0, y: 40, scale: 0.8 }}
+                  delay={0.1 + i * 0.12}
+                  whileHover={{ y: -4, transition: { type: "spring", stiffness: 320, damping: 24 } }}
                   className="stats-card"
                 >
                   <Icon className="statsicon" />
@@ -146,11 +125,11 @@ export function Aboutme() {
                     <AnimatedCounter value={stat.value} />
                   </span>
                   <span className="statslabel">{stat.label}</span>
-                </Motion.div>
+                </Reveal>
               );
             })}
           </div>
-        </Motion.div>
+        </div>
       </div>
     </section>
   );

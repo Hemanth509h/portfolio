@@ -1,9 +1,11 @@
-import { useState, useEffect, createContext } from "react";
+import { useState, useEffect } from "react";
+import { flushSync } from "react-dom";
+import { MotionConfig } from "framer-motion";
 import { Routes, Route } from "react-router-dom";
 import Home from "./components/page/Home";
 import NotFound from "./components/page/NotFound";
-
-export const ThemeContext = createContext({ theme: "dark", toggleTheme: () => {} });
+import { Background } from "./components/Background";
+import { ThemeContext } from "./ThemeContext";
 
 function Router() {
   return (
@@ -15,23 +17,55 @@ function Router() {
 }
 
 function App() {
-  const [theme, setTheme] = useState(() => {
-    if (typeof window === "undefined") return "dark";
-    const saved = localStorage.getItem("portfolio-theme");
-    if (saved === "light" || saved === "dark") return saved;
-    return window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-  });
+  // The inline script in index.html picks the initial theme before first paint.
+  const [theme, setTheme] = useState(() => document.documentElement.dataset.theme || "dark");
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
-    localStorage.setItem("portfolio-theme", theme);
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute("content", theme === "dark" ? "#000000" : "#f5f5f5");
   }, [theme]);
 
-  const toggleTheme = () => setTheme((current) => (current === "dark" ? "light" : "dark"));
+  const toggleTheme = (event) => {
+    const next = theme === "dark" ? "light" : "dark";
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (document.startViewTransition && !reduceMotion) {
+      // Reveal the new theme as a circle growing from the toggle button
+      const { left, top, width, height } = event.currentTarget.getBoundingClientRect();
+      const x = left + width / 2;
+      const y = top + height / 2;
+      const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      const transition = document.startViewTransition(() => {
+        flushSync(() => setTheme(next));
+        document.documentElement.dataset.theme = next;
+      });
+      transition.ready
+        .then(() =>
+          document.documentElement.animate(
+            { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+            { duration: 550, easing: "ease-in-out", pseudoElement: "::view-transition-new(root)" }
+          )
+        )
+        .catch(() => {}); // Skipped transition: the theme has still changed
+    } else {
+      setTheme(next);
+    }
+
+    try {
+      localStorage.setItem("portfolio-theme", next);
+    } catch {
+      // Storage can be blocked; the theme still applies for this visit.
+    }
+  };
 
   return (
     <ThemeContext.Provider value={{ theme, toggleTheme }}>
-      <Router />
+      <MotionConfig reducedMotion="user">
+        <Background />
+        <Router />
+      </MotionConfig>
     </ThemeContext.Provider>
   );
 }

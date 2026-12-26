@@ -1,19 +1,12 @@
 import { Terminal } from "lucide-react";
 import { motion as Motion } from "framer-motion";
+import { Reveal } from "../Reveal";
 import "./css/Footer.css";
 
 export function Footer() {
-  const easeCurve = [0.16, 1, 0.3, 1];
-
   return (
     <footer className="footer">
-      <Motion.div 
-        className="footer-container"
-        initial={{ opacity: 0, y: 25 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.8, ease: easeCurve }}
-      >
+      <Reveal className="footer-container" from={{ opacity: 0, y: 25 }}>
         <Motion.div 
           className="footer-left"
           whileHover={{ scale: 1.03 }}
@@ -34,7 +27,7 @@ export function Footer() {
           © {new Date().getFullYear()} Peddaboina hemanth kumar. All rights reserved.
         </p>
 
-      </Motion.div>
+      </Reveal>
     </footer>
   );
 }
